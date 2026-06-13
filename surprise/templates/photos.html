@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section id="photos" style="padding:40px 24px;">
+  <p class="section-sub">Photos</p>
+  <h2 class="section-title">All Uploaded Photos</h2>
+
+  <div class="photo-grid page-snap" style="margin:24px 0;">
+    {% if files %}
+      {% for f in files %}
+        <div class="photo-card">
+          <div class="photo-container">
+            <img src="{{ url_for('static', filename='photos/' ~ f) }}" alt="{{ f }}" loading="lazy">
+            <div class="photo-overlay" aria-hidden="true">
+              <div class="badge">✨</div>
+            </div>
+            <div class="glitter-layer" aria-hidden="true"></div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:var(--muted);">No photos uploaded yet.</p>
+    {% endif %}
+  </div>
+  <div class="vertical-dots" aria-hidden="true"></div>
+
+  <div class="swipe-hint" aria-hidden="true">
+    <div class="swipe-finger">🤏</div>
+    <div class="swipe-text">Swipe to view</div>
+    <div class="swipe-glitter"></div>
+  </div>
+
+  <hr style="margin:32px 0; border-color:rgba(255,255,255,0.05)">
+  <div style="text-align:center;margin-top:24px;">
+    <a href="{{ url_for('index') }}" class="wish-submit large-cta">← Back to Home</a>
+  </div>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul style="margin-top:12px;color:var(--gold-light);">
+        {% for m in messages %}
+          <li>{{ m }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+</section>
+{% endblock %}
